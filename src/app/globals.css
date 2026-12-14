@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-pristine font-sans text-ink antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #163c1e;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1f5129;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-garden-dark;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 14px rgba(242, 232, 218, 0.92);
+  }
+}
+
+@layer components {
+  /* High-contrast text halo for open-canvas typography over the Pristine line ripple */
+  .text-pop {
+    text-shadow:
+      0 1px 14px rgba(242, 232, 218, 0.94),
+      0 0 6px rgba(242, 232, 218, 0.85);
+  }
+
+  /* Clean translucent Pristine backdrop for open-canvas copy blocks */
+  .canvas-panel {
+    @apply rounded-2xl bg-pristine/80 backdrop-blur-[2px];
+  }
+
+  /* Crisp, bright clinical card surface with subtle 1px Formal Garden hairline */
+  .card {
+    @apply rounded-3xl border border-line bg-white/95 shadow-card backdrop-blur-sm;
+  }
+
+  .card-soft {
+    @apply rounded-3xl border border-line bg-surface/95 shadow-card backdrop-blur-sm;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-garden/20 bg-white/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-garden-dark shadow-sm backdrop-blur-sm;
+  }
+
+  .field {
+    /* Tip 7: Inputs are tall (48px) and easy to tap. */
+    @apply min-h-[48px] w-full rounded-2xl border border-line bg-white px-4 text-[15px] font-medium text-ink placeholder:text-ink/45 transition-colors duration-fast focus:border-garden focus:outline-none;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #e8dccb 0%, #faf5ee 50%, #e8dccb 100%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded-2xl;
+  }
+}
+
+/* Tip 5: Slide-up reveal. Elements start lowered and transparent, then glide
+   into place once they scroll into view. The 380ms duration reads as a calm,
+   deliberate reveal while still respecting the Tip 9 400ms ceiling. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tip 4: A small elastic bounce when the user scrolls past the end of the page. */
+@keyframes endBounce {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-14px); }
+  75% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+.end-bounce {
+  animation: endBounce 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Liver diagram interaction states */
+.liver-region {
+  cursor: pointer;
+  transition:
+    opacity 200ms ease,
+    stroke-width 200ms ease,
+    filter 200ms ease,
+    transform 200ms ease;
+  outline: none;
+}
+.liver-region:focus-visible {
+  filter: drop-shadow(0 0 8px rgba(31, 81, 41, 0.7));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
