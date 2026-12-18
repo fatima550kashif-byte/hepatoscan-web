@@ -1,4 +1,4 @@
-# HepatoScan — AI-Powered Liver Cancer Detection for Junior Practitioners
+# HepatoScan — AI-Powered Liver Cancer Detection using 2D MRI scan
 
 **Live Web App:** https://hepatoscan-web-chi.vercel.app  
 **Live Inference API (Hugging Face Spaces):** https://fatoomi-hepatoscan-api.hf.space/health  
