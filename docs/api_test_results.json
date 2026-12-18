@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-12-18T10:33:28.473Z",
+  "discoveredRoutes": [
+    "/api/auth/login",
+    "/api/auth/logout",
+    "/api/auth/me",
+    "/api/auth/register",
+    "/api/scans",
+    "/api/scans/[id]",
+    "/api/stats"
+  ],
+  "results": [
+    {
+      "id": "API-01",
+      "name": "HF Model & Grad-CAM Health",
+      "method": "GET",
+      "endpoint": "https://fatoomi-hepatoscan-api.hf.space/health",
+      "expected": "200 + gradcam_ready:true",
+      "actual": "200 (955ms)",
+      "pass": true,
+      "note": "version=1.4.0"
+    },
+    {
+      "id": "API-02",
+      "name": "Unauthenticated History Blocked",
+      "method": "GET",
+      "endpoint": "/api/scans",
+      "expected": "401 Unauthorized",
+      "actual": "401 (1694ms)",
+      "pass": true,
+      "note": "No session cookie sent"
+    },
+    {
+      "id": "API-03",
+      "name": "Invalid Login Rejected",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expected": "400 or 401",
+      "actual": "401 (4294ms)",
+      "pass": true,
+      "note": "Invalid email or password."
+    },
+    {
+      "id": "API-04",
+      "name": "Register & Session Cookie (User A)",
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "expected": "200/201 + HttpOnly cookie",
+      "actual": "201 (1136ms)",
+      "pass": true,
+      "note": "Session cookie issued"
+    },
+    {
+      "id": "API-05",
+      "name": "Invalid File Type Rejected (.pdf)",
+      "method": "POST",
+      "endpoint": "/api/scans",
+      "expected": "400 or 415",
+      "actual": "415 (336ms)",
+      "pass": true,
+      "note": "Unsupported file type. Upload a PNG, JPEG or WebP image."
+    },
+    {
+      "id": "API-06",
+      "name": "Live DenseNet121 + Grad-CAM Scan",
+      "method": "POST",
+      "endpoint": "/api/scans",
+      "expected": "200/201 + saved scan ID",
+      "actual": "201 (5335ms)",
+      "pass": true,
+      "note": "pred=Hepatocellular Carcinoma, id=6b250bf1b0674fc3956a781d"
+    },
+    {
+      "id": "API-07",
+      "name": "Persisted Scan Returned in History",
+      "method": "GET",
+      "endpoint": "/api/scans",
+      "expected": "200 + contains User A scan",
+      "actual": "200 (739ms)",
+      "pass": true,
+      "note": "Verified in MongoDB Atlas"
+    },
+    {
+      "id": "API-08",
+      "name": "Cross-User Isolation (User B History)",
+      "method": "GET",
+      "endpoint": "/api/scans",
+      "expected": "200 + User A scan hidden",
+      "actual": "200 (535ms)",
+      "pass": true,
+      "note": "Isolated properly"
+    },
+    {
+      "id": "API-09",
+      "name": "Cross-User Direct Scan ID Blocked (DELETE)",
+      "method": "DELETE",
+      "endpoint": "/api/scans/6b250bf1b0674fc3956a781d",
+      "expected": "403 or 404",
+      "actual": "404 (521ms)",
+      "pass": true,
+      "note": "User B blocked (PATCH/DELETE)"
+    },
+    {
+      "id": "API-10",
+      "name": "Non-Existent Scan ID Handling (DELETE)",
+      "method": "DELETE",
+      "endpoint": "/api/scans/000000000000000000000000",
+      "expected": "400 or 404",
+      "actual": "404 (505ms)",
+      "pass": true,
+      "note": "Clean 404/400 returned"
+    },
+    {
+      "id": "API-11",
+      "name": "Owner Can Delete Own Scan (Cleanup)",
+      "method": "DELETE",
+      "endpoint": "/api/scans/6b250bf1b0674fc3956a781d",
+      "expected": "200 or 204",
+      "actual": "200 (487ms)",
+      "pass": true,
+      "note": "Temporary test scan removed"
+    },
+    {
+      "id": "API-12",
+      "name": "Stats / Analytics Endpoint",
+      "method": "GET",
+      "endpoint": "/api/stats",
+      "expected": "200 OK",
+      "actual": "200 (514ms)",
+      "pass": true,
+      "note": "Dashboard analytics loaded"
+    }
+  ]
+}

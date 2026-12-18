@@ -1,0 +1,6 @@
+Index,Filename,Expected_Class,Predicted_Class,Confidence,Latency_ms,Correct
+1,"scan_angiosarcoma.png","Angiosarcoma","Angiosarcoma","100.00%",2494,true
+2,"scan_cholangiocarcinoma.png","Cholangiocarcinoma","Cholangiocarcinoma","100.00%",2316,true
+3,"scan_hcc.png","HCC","Hepatocellular Carcinoma","99.97%",2462,true
+4,"scan_healthy.png","Healthy","Healthy","100.00%",1117,true
+5,"scan_hemangioma.png","Hemangioma","Hemangioma","99.99%",1577,true
